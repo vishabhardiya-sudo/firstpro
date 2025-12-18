@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+  <!-- register section -->
+  <section class="book_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>
+          Register
+        </h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="form_container">
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+              {% endfor %}
+            {% endif %}
+            <form method="POST" action="{% url 'register' %}">
+              {% csrf_token %}
+              <div>
+                <input type="text" class="form-control" placeholder="First Name" name="fname" required />
+              </div>
+              <div>
+                <input type="text" class="form-control" placeholder="Last Name" name="lname" required />
+              </div>
+              <div>
+                <input type="email" class="form-control" placeholder="Email" name="email" required />
+              </div>
+              <div>
+                <input type="text" class="form-control" placeholder="Username" name="uname" required />
+              </div>
+              <div>
+                <input type="password" class="form-control" placeholder="Password" name="pass1" required />
+              </div>
+              <div>
+                <input type="password" class="form-control" placeholder="Confirm Password" name="pass2" required />
+              </div>
+              <div class="btn_box">
+                <button type="submit">
+                  Register
+                </button>
+              </div>
+              <div class="text-center mt-3">
+                <p>Already have an account? <a href="{% url 'login' %}" style="color: #ffbe33;">Login here</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end register section -->
+{% endblock body %}
+

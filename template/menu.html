@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+
+<section class="food_section layout_padding">
+  <div class="container">
+
+    <div class="heading_container heading_center">
+      <h2>Our Menu</h2>
+    </div>
+
+    <!-- Filters -->
+    <ul class="filters_menu">
+      <li class="active" data-filter="*">All</li>
+      <li data-filter=".burger">Burger</li>
+      <li data-filter=".pizza">Pizza</li>
+      <li data-filter=".pasta">Pasta</li>
+      <li data-filter=".fries">Fries</li>
+    </ul>
+
+    <!-- Menu Items -->
+    <div class="filters-content">
+      <div class="row grid">
+
+        {% for item in items %}
+        <div class="col-sm-6 col-lg-4 all {{ item.category }}">
+          <div class="box">
+            <div>
+
+              <div class="img-box">
+                {% if item.image %}
+                  <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                {% else %}
+                  <img src="{% static 'images/default.png' %}" alt="Food">
+                {% endif %}
+              </div>
+
+              <div class="detail-box">
+                <h5>{{ item.name }}</h5>
+
+                <p>{{ item.description }}</p>
+
+                <div class="options">
+                  <h6>₹{{ item.price }}</h6>
+
+                  <a href="#">
+                    <!-- cart svg (unchanged) -->
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456.029 456.029">
+                      <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248
+                      c0,29.184,23.552,53.248,53.248,53.248
+                      c29.184,0,53.248-23.552,53.248-53.248
+                      C398.336,362.926,374.784,338.862,345.6,338.862z"/>
+                    </svg>
+                  </a>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        {% empty %}
+          <p class="text-center">No items available</p>
+        {% endfor %}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock body %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+  <!-- login section -->
+  <section class="book_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>
+          Login
+        </h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="form_container">
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+              {% endfor %}
+            {% endif %}
+            <form method="POST" action="{% url 'login' %}">
+              {% csrf_token %}
+              <div>
+                <input type="text" class="form-control" placeholder="Username" name="uname" required />
+              </div>
+              <div>
+                <input type="password" class="form-control" placeholder="Password" name="pwd" required />
+              </div>
+              <div class="btn_box">
+                <button type="submit">
+                  Login
+                </button>
+              </div>
+              <div class="text-center mt-3">
+                <p>Don't have an account? <a href="{% url 'register' %}" style="color: #ffbe33;">Register here</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end login section -->
+{% endblock body %}
+
